@@ -1,0 +1,25 @@
+[
+  {
+    "projectName": "Some website",
+    "imgSrc": "/project-1.jpg",
+    "demoLink": "https://google.com",
+    "description": "Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus."
+  },
+  {
+    "projectName": "Another website",
+    "imgSrc": "/project-2.jpg",
+    "demoLink": "https://google.com",
+    "description": "Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus."
+  },
+  {
+    "projectName": "Not a website",
+    "imgSrc": "/project-3.jpg",
+    "demoLink": "https://google.com",
+    "description": "Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus."
+  },
+  {
+    "projectName": "Last website",
+    "imgSrc": "/project-4.jpg",
+    "description": "Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus."
+  }
+]

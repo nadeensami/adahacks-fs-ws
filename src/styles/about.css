@@ -1,0 +1,24 @@
+#about {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+}
+
+.about-child {
+  flex: 1;
+  min-width: 20rem;
+}
+
+.about-img {
+  min-height: 10rem;
+  width: 100%;
+  background-image: url('/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

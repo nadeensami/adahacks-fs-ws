@@ -1,54 +1,55 @@
-import '../styles/projects.css';
+import { useCallback, useContext, useEffect } from 'react';
 
-export default function Projects() {
-  const projects = [
-    {
-      projectName: 'Some website',
-      imgSrc: '/project-1.jpg',
-      demoLink: 'https://google.com',
-      description:
-        'Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus.',
-    },
-    {
-      projectName: 'Another website',
-      imgSrc: '/project-2.jpg',
-      demoLink: 'https://google.com',
-      description:
-        'Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus.',
-    },
-    {
-      projectName: 'Not a website',
-      imgSrc: '/project-3.jpg',
-      demoLink: 'https://google.com',
-      description:
-        'Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus.',
-    },
-    {
-      projectName: 'Last website',
-      imgSrc: '/project-4.jpg',
-      description:
-        'Porta vel platea tempor, ornare ipsum leo. Elementum in risus nulla vel ornarehabitasse pharetra. Purus aliquet amet rhoncus tincidunt mauris metus.',
-    },
-  ];
+import '../styles/projects.css';
+import { deleteProject, getProjects } from '../api/projects';
+import { ProjectsContext } from '../context/projectContext';
+
+export default function Projects({ allowDelete }) {
+  const { projects, dispatch } = useContext(ProjectsContext);
+
+  useEffect(() => {
+    getProjects()
+      .then((response) => {
+        dispatch({ type: 'read', payload: response });
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  const handleDelete = useCallback(async (_id, e) => {
+    try {
+      const response = await deleteProject(_id);
+      dispatch({ type: 'delete', payload: response });
+    } catch (error) {
+      console.error(error);
+    }
+  });
 
   return (
     <section id="projects">
       <h2>Projects</h2>
       <ul className="project-cards">
-        {projects.map(({ title, imgSrc, demoLink, description, _id }) => (
-          <li className="project-card" key={_id}>
-            <img className="project-img" src={imgSrc} />
-            <div className="project-content">
-              <h3>{title}</h3>
-              <p>{description}</p>
-              {demoLink && (
-                <a href={demoLink} className="button" target="_blank">
-                  Live demo
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
+        {projects &&
+          projects.map(({ title, imgSrc, demoLink, description, _id }) => (
+            <li className="project-card" key={_id}>
+              <img className="project-img" src={imgSrc} />
+              <div className="project-content">
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <div className="controls">
+                  {demoLink && (
+                    <a href={demoLink} className="button" target="_blank">
+                      Live demo
+                    </a>
+                  )}
+                  {allowDelete && (
+                    <button className="button delete-button" onClick={(e) => handleDelete(_id, e)}>
+                      x
+                    </button>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
       </ul>
     </section>
   );

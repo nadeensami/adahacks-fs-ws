@@ -31,3 +31,14 @@
     margin-bottom: 0.5rem;
   }
 }
+
+.delete-button {
+  background: brown !important;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+}
